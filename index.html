@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudVista — صفحة تجريبية توضح كيف تتحول فكرة بسيطة إلى موقع متاح عبر الإنترنت." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>CloudVista | انطلق إلى السحابة</title>
+  <style>
+    :root {
+      --bg: #090e1c;
+      --panel: rgba(17, 26, 48, .78);
+      --panel-strong: #111a30;
+      --text: #f4f7ff;
+      --muted: #a9b5cc;
+      --line: rgba(180, 198, 230, .15);
+      --cyan: #65e3f3;
+      --blue: #7994ff;
+      --purple: #b28aff;
+      --green: #7ee0b2;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(90, 110, 255, .18), transparent 28rem),
+        radial-gradient(circle at 88% 24%, rgba(70, 220, 235, .12), transparent 25rem),
+        var(--bg);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 14, 28, .75);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .2px; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center;
+      border-radius: 13px; color: #07111f; font-size: 20px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      box-shadow: 0 8px 25px rgba(101, 227, 243, .22);
+    }
+    .brand span:last-child { font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 11px 19px; border-radius: 12px; font-weight: 700;
+      color: #07111f; background: linear-gradient(110deg, var(--cyan), #9ac5ff);
+      box-shadow: 0 10px 28px rgba(101, 227, 243, .15);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(101, 227, 243, .22); }
+
+    .hero { padding: 92px 0 76px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 58px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px; border-radius: 999px;
+      color: #b8f5fa; background: rgba(101, 227, 243, .08);
+      border: 1px solid rgba(101, 227, 243, .2); font-size: 13px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(126,224,178,.12); }
+    h1 { margin: 22px 0 17px; font-size: clamp(38px, 5.5vw, 66px); line-height: 1.18; letter-spacing: -1.7px; }
+    .gradient-text { background: linear-gradient(100deg, var(--cyan), #9ba9ff 55%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 17px; margin: 0 0 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; }
+    .button.secondary {
+      color: var(--text); background: rgba(255,255,255,.04);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .micro-note { margin-top: 18px; color: #8795af; font-size: 12px; }
+
+    .visual-wrap { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .orbit {
+      position: absolute; width: 360px; height: 360px; border-radius: 50%;
+      border: 1px solid rgba(133, 170, 255, .15);
+      box-shadow: 0 0 70px rgba(110, 130, 255, .08), inset 0 0 70px rgba(110, 130, 255, .05);
+    }
+    .orbit::before, .orbit::after {
+      content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(101,227,243,.13);
+    }
+    .orbit::before { inset: 35px; }
+    .orbit::after { inset: 72px; }
+    .cloud-card {
+      position: relative; width: min(100%, 390px); padding: 25px;
+      border: 1px solid rgba(177, 198, 240, .2); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(27, 41, 72, .94), rgba(13, 21, 41, .92));
+      box-shadow: var(--shadow); z-index: 1;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .window-dots { display: flex; gap: 6px; direction: ltr; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #53627f; }
+    .window-dots i:first-child { background: #ff8c8c; }
+    .window-dots i:nth-child(2) { background: #ffd47b; }
+    .window-dots i:nth-child(3) { background: #78dfb0; }
+    .live { color: var(--green); font-size: 11px; display: flex; align-items: center; gap: 7px; }
+    .cloud-icon {
+      width: 92px; height: 92px; margin: 0 auto 17px; border-radius: 28px;
+      display: grid; place-items: center; font-size: 43px;
+      background: linear-gradient(145deg, rgba(101,227,243,.2), rgba(121,148,255,.18));
+      border: 1px solid rgba(101,227,243,.28);
+      box-shadow: 0 0 45px rgba(101,227,243,.1);
+    }
+    .cloud-card h3 { text-align: center; margin: 0; font-size: 21px; }
+    .cloud-card p { text-align: center; color: var(--muted); margin: 5px 0 23px; font-size: 13px; }
+    .deploy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 13px; font-size: 12px; }
+    .deploy-row strong { color: var(--green); font-size: 12px; }
+    .floating-tag {
+      position: absolute; z-index: 3; padding: 10px 14px; border-radius: 13px;
+      background: rgba(18, 29, 52, .92); border: 1px solid var(--line);
+      box-shadow: 0 14px 35px rgba(0,0,0,.25); font-size: 12px; color: #dce7ff;
+    }
+    .tag-one { top: 45px; right: 0; }
+    .tag-two { bottom: 40px; left: -3px; }
+
+    .section { padding: 67px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 35px; text-align: center; }
+    .section-kicker { color: var(--cyan); font-size: 13px; font-weight: 700; }
+    h2 { font-size: clamp(27px, 3.7vw, 40px); line-height: 1.3; margin: 8px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature {
+      padding: 25px; border-radius: 19px; background: var(--panel);
+      border: 1px solid var(--line); transition: transform .2s ease, border-color .2s ease;
+    }
+    .feature:hover { transform: translateY(-5px); border-color: rgba(101,227,243,.35); }
+    .feature-icon {
+      width: 47px; height: 47px; display: grid; place-items: center;
+      border-radius: 14px; color: var(--cyan); font-size: 22px;
+      background: rgba(101,227,243,.09); margin-bottom: 17px;
+    }
+    .feature h3 { margin: 0 0 7px; font-size: 18px; }
+    .feature p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .steps-panel {
+      padding: 32px; border: 1px solid var(--line); border-radius: 23px;
+      background: linear-gradient(135deg, rgba(24,37,66,.85), rgba(14,22,42,.75));
+    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step { position: relative; }
+    .step-number {
+      width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px;
+      color: #07111f; font-weight: 800; background: linear-gradient(130deg, var(--cyan), #a9bbff);
+      margin-bottom: 13px;
+    }
+    .step h3 { margin: 0 0 5px; font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .cta-section { padding: 35px 0 85px; }
+    .cta-box {
+      text-align: center; padding: 45px 25px; border-radius: 25px;
+      border: 1px solid rgba(101,227,243,.2);
+      background: radial-gradient(circle at 50% 0%, rgba(101,227,243,.13), transparent 55%), var(--panel);
+    }
+    .cta-box p { color: var(--muted); margin: 0 auto 22px; max-width: 570px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: #8290aa; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-brand { color: #dce7ff; font-weight: 800; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero { padding-top: 65px; }
+      .visual-wrap { min-height: 390px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 25px; }
+      .nav-links { gap: 15px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav-inner { min-height: 66px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 9px 13px; font-size: 12px; }
+      .hero { padding: 52px 0 45px; }
+      h1 { font-size: 42px; }
+      .hero-copy { font-size: 15px; }
+      .visual-wrap { min-height: 340px; }
+      .orbit { width: 290px; height: 290px; }
+      .cloud-card { padding: 20px; }
+      .tag-one { top: 15px; right: -2px; }
+      .tag-two { bottom: 12px; left: -2px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+      .steps-panel { padding: 24px; }
+      .cta-box { padding: 35px 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="CloudVista الرئيسية">
+        <span class="brand-mark">☁</span>
+        <span>CloudVista</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#features">المميزات</a>
+        <a href="#steps">كيف تعمل؟</a>
+        <a href="#about">عن التجربة</a>
+      </nav>
+      <a class="nav-cta" href="#steps">اكتشف التجربة <span aria-hidden="true">←</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> تجربة تعليمية في الحوسبة السحابية</div>
+          <h1>موقعك يبدأ بفكرة...<br><span class="gradient-text">وينطلق إلى السحابة.</span></h1>
+          <p class="hero-copy">
+            تعرّف على تجربة نشر موقع ويب بسيط عبر الإنترنت باستخدام خدمات الاستضافة السحابية.
+            من ملفات المشروع على جهازك إلى رابط يستطيع أي شخص الوصول إليه.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#steps">شاهد خطوات النشر <span aria-hidden="true">←</span></a>
+            <a class="button secondary" href="#features">استكشف المميزات</a>
+          </div>
+          <div class="micro-note">مشروع تجريبي ثابت • HTML وCSS • لا يحتاج إلى قاعدة بيانات</div>
+        </div>
+
+        <div class="visual-wrap" aria-label="رسم توضيحي لعملية نشر موقع على السحابة">
+          <div class="orbit"></div>
+          <div class="floating-tag tag-one">↗ متاح عبر الإنترنت</div>
+          <div class="floating-tag tag-two">☁ استضافة سحابية</div>
+          <div class="cloud-card">
+            <div class="card-top">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="live"><span class="pulse"></span> نموذج توضيحي</div>
+            </div>
+            <div class="cloud-icon">☁</div>
+            <h3>نشر الموقع بنجاح</h3>
+            <p>من ملفات محلية إلى موقع متاح على الويب</p>
+            <div class="deploy-row"><span>حالة المشروع</span><strong>جاهز للنشر ✓</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">لماذا الاستضافة السحابية؟</span>
+          <h2>بنية بسيطة، وإمكانيات واسعة</h2>
+          <p>تساعد خدمات الاستضافة السحابية على نشر المواقع وإتاحتها للمستخدمين دون إدارة خادم فعلي بنفسك.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">🌍</div>
+            <h3>الوصول من أي مكان</h3>
+            <p>يمكن فتح الموقع من خلال المتصفح باستخدام رابط إنترنت، ومن أجهزة مختلفة.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>نشر أسرع</h3>
+            <p>تختصر منصات الاستضافة خطوات إعداد الخادم ونشر ملفات الموقع يدويًا.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📈</div>
+            <h3>قابلية للتوسع</h3>
+            <p>يمكن تطوير الموقع لاحقًا وربطه بخدمات وأدوات إضافية حسب الحاجة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">رحلة النشر</span>
+          <h2>من جهازك إلى الإنترنت في أربع مراحل</h2>
+          <p>هذا هو المسار المبسط الذي سنطبقه في التجربة العملية.</p>
+        </div>
+        <div class="steps-panel">
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">01</div>
+              <h3>تجهيز الملفات</h3>
+              <p>إنشاء صفحة الموقع وملفات HTML وCSS.</p>
+            </div>
+            <div class="step">
+              <div class="step-number">02</div>
+              <h3>رفع المشروع</h3>
+              <p>حفظ ملفات الموقع داخل مستودع GitHub.</p>
+            </div>
+            <div class="step">
+              <div class="step-number">03</div>
+              <h3>إعداد الاستضافة</h3>
+              <p>ربط المستودع بمنصة الاستضافة السحابية.</p>
+            </div>
+            <div class="step">
+              <div class="step-number">04</div>
+              <h3>نشر الموقع</h3>
+              <p>إتمام النشر والحصول على رابط الموقع.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="about">
+      <div class="container">
+        <div class="cta-box">
+          <span class="section-kicker">CloudVista Demo</span>
+          <h2>الفكرة لا تبقى على جهازك.</h2>
+          <p>هذه الصفحة نموذج تعليمي ثابت يوضح شكل الموقع بعد نشره على منصة استضافة سحابية. الخطوة التالية هي رفعه وربطه بخدمة النشر.</p>
+          <a class="button" href="#home">العودة إلى البداية ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand">☁ CloudVista</span>
+      <span>صفحة تجريبية لمقرر الحوسبة السحابية</span>
+      <span>© <span id="year"></span> جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
